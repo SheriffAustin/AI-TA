@@ -1,0 +1,17 @@
+Task and outputs | AIdea competition overview | Use visible RGB and thermal infrared images of solar panels to locate defects and describe their root causes in text.
+
+Image alignment and data splitting | Practical advice | RGB and thermal images may differ in resolution and viewpoint. Check pairing and coordinates before fusion. Group similar views of the same panel before splitting training and validation data.
+
+Polygon labels | Course slides and practical advice | Localization uses polygons. Overlay vertices on training images to check coordinate order, scale and dimensions. Apply the same resize or flip to each image and its labels.
+
+Scoring weights | AIdea evaluation criteria | How are localization and root cause descriptions weighted in the final score? Localization accounts for 70% and text for 30%. Final score = 0.7 * F1_TIoU + 0.3 * F1_TEXT. Localization includes normal panels and defect classes. Missed, duplicate and excess detections affect the score. Text evaluation uses BERTScore F1 for matched defects. Consult the official evaluation kit for matching and edge cases.
+
+Root cause descriptions | AIdea evaluation criteria and practical advice | Text quality depends on semantic similarity. Check that a defect was matched before assessing its description. Verify whether the image supports the proposed cause.
+
+Few-shot modeling | Practical advice | Fix the validation split and record a single-modality baseline. Change one factor at a time when testing thermal input or augmentation. Track both component scores.
+
+Submission and leaderboard | AIdea rules | During the submission window, teams may submit up to three times per day. The latest valid submission determines the public score and the last valid submission at closing is used for private evaluation. Team models must generate predictions automatically. Manual edits to test data and predictions are prohibited.
+
+External resources and reproducibility | AIdea rules | Document the names, sources, licenses and uses of external datasets, pretrained models and packages. Keep preprocessing, training and inference code, weights, parameters and environment details.
+
+Error analysis and review | Practical advice | Separate misses, duplicate detections, localization offsets and description errors on labeled validation data. Inspect examples of the most frequent error first.
